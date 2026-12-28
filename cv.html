@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-density="read">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Printable A4 Academic Curriculum Vitae — Vu Nguyen Quang Duy (December 2026)." />
+  <meta property="og:title" content="Academic CV — Vu Nguyen Quang Duy" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <title>04 / CV — VU NGUYEN QUANG DUY</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <style>
+    .cv-sheet { max-width: 960px; margin: 18px auto 32px; background: var(--surface); border: 1.5px solid var(--ink); }
+    .cv-masthead { display: grid; grid-template-columns: 1.65fr 1fr; border-bottom: 1.5px solid var(--ink); }
+    @media (max-width: 720px) { .cv-masthead { grid-template-columns: 1fr; } }
+    .cv-mh-left { padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .cv-mh-right { border-left: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    @media (max-width: 720px) { .cv-mh-right { border-left: none; border-top: 1px solid var(--ink); } }
+    .cv-stat { padding: 11px 13px; border-right: 1px solid var(--stone); border-bottom: 1px solid var(--stone); display: flex; flex-direction: column; justify-content: space-between; }
+    .cv-stat:nth-child(even) { border-right: none; }
+    .cv-stat:nth-last-child(-n+2) { border-bottom: none; }
+    .cv-stat.hi { background-image: var(--hatch); }
+    .cv-stat-n { font-size: 20px; font-weight: 700; line-height: 1.05; }
+    .cv-stat-l { font-size: 8.8px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+    .cv-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
+    html[data-density="compact"] .cv-body { padding: 12px 16px; gap: 12px; }
+    .cv-entry { display: grid; grid-template-columns: 116px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--stone); break-inside: avoid; }
+    .cv-entry:last-child { border-bottom: none; }
+    @media (max-width: 640px) { .cv-entry { grid-template-columns: 1fr; gap: 2px; } }
+    .cv-date { font-size: 9.8px; color: var(--muted); white-space: nowrap; }
+    .cv-pub { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px dotted var(--stone-soft); font-size: 10.4px; break-inside: avoid; }
+    .cv-pub:last-child { border-bottom: none; }
+    .cv-sub { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--surface-alt); border-left: 3px solid var(--ink); padding: 2px 7px; margin: 8px 0 3px; break-after: avoid; }
+    .cv-sub.a { border-left-color: var(--accent); }
+    table.aw { width: 100%; border-collapse: collapse; font-size: 10.4px; }
+    table.aw th { text-align: left; font-size: 8.8px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 3px 6px 3px 0; }
+    table.aw td { padding: 4px 6px 4px 0; border-bottom: 1px dotted var(--stone); }
+    table.aw .yr { text-align: right; white-space: nowrap; padding-right: 0; }
+    .cv-tri { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); break-inside: avoid; }
+    @media (max-width: 720px) { .cv-tri { grid-template-columns: 1fr; } }
+    .cv-tri > div { padding: 9px 11px; border-right: 1px solid var(--stone); font-size: 10.1px; }
+    .cv-tri > div:last-child { border-right: none; }
+    @media print {
+      .cv-sheet { max-width: none !important; margin: 0 !important; border: 1px solid #000 !important; }
+      .cv-stat.hi { background-image: none !important; background: #F2F2EF !important; }
+      .cv-body { padding: 10px 14px !important; gap: 10px !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav-wrap">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="nav-brand" href="./index.html"><span class="nav-dot"></span><span>VNQD // FUTURES</span></a>
+      <div class="nav-links">
+        <a href="./index.html">00/ Home</a>
+        <a href="./research.html">01/ Research</a>
+        <a href="./publications.html">02/ Publications</a>
+        <a href="./writing.html">03/ Writing</a>
+        <a href="./cv.html" class="active">04/ CV</a>
+      </div>
+      <div class="nav-tools">
+        <button class="cmdk-btn" data-cmdk-btn title="Command palette (Cmd+K or /)">⌘K</button>
+        <div class="seg" role="group" aria-label="Density">
+          <button data-density-btn="read" class="active">READ</button>
+          <button data-density-btn="compact">COMPACT</button>
+        </div>
+        <div class="seg" role="group" aria-label="Theme">
+          <button data-theme-btn="paper" class="active">PAPER</button>
+          <button data-theme-btn="eink">E-INK</button>
+          <button data-theme-btn="ink">INK</button>
+        </div>
+        <button class="btn primary" onclick="window.print()">PDF ⎙</button>
+      </div>
+    </nav>
+  </header>
+
+  <article class="cv-sheet">
+    <header class="cv-masthead">
+      <div class="cv-mh-left">
+        <div class="kicker" style="margin-bottom:2px;">ACADEMIC CURRICULUM VITAE · DECEMBER 2026</div>
+        <h1 style="margin:0;font-size:25px;line-height:1.1;letter-spacing:0.02em;">VU NGUYEN QUANG DUY</h1>
+        <div style="font-size:10.8px;">
+          Graduate School of Humanities and Social Sciences, Hiroshima University, Japan<br />
+          <span class="muted">Affiliated with REK Institute for Research on Education and Knowledge Transfer, Thanh Do University, Vietnam</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 12px;border-top:1px dashed var(--stone);padding-top:6px;font-size:10.2px;">
+          <a href="mailto:m265684@hiroshima-u.ac.jp">m265684@hiroshima-u.ac.jp</a>
+          <a href="https://orcid.org/0009-0005-9264-3218" target="_blank" rel="noopener">ORCID: 0009-0005-9264-3218</a>
+          <a href="https://scholar.google.com/citations?user=KNM71awAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a href="https://adubiz.edu.vn/author/duyvu/" target="_blank" rel="noopener">ADuBiz ↗</a>
+        </div>
+      </div>
+      <div class="cv-mh-right">
+        <div class="cv-stat"><span class="cv-stat-n accent">06</span><span class="cv-stat-l">Published Articles</span></div>
+        <div class="cv-stat"><span class="cv-stat-n">01+01</span><span class="cv-stat-l">Accepted · Book</span></div>
+        <div class="cv-stat"><span class="cv-stat-n">04+02</span><span class="cv-stat-l">Working · In Review</span></div>
+        <div class="cv-stat hi"><span class="cv-stat-n">2× MEXT</span><span class="cv-stat-l">Best Paper 2026</span></div>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">01 /</span>Education</h2><span class="sec-meta">2020–2028</span></div>
+        <div class="cv-entry"><span class="cv-date">Apr 2026–Present<br />(exp. Mar 2028)</span><div><strong>MA, International Education Development</strong> · <span class="muted">Hiroshima University, Japan</span><br />MEXT Scholar; supervisor: Dr. Nozomi Sakata. Thesis: <em>Imagining the Future of AI in Education in Vietnam: State Ambitions and Teacher Expectations</em> (8 policy instruments, 22 speculative statements, interviews <em>n</em> = 15–20).</div></div>
+        <div class="cv-entry"><span class="cv-date">Oct 2020–Jul 2025</span><div><strong>BA (Honours), Japanese Studies</strong> · <span class="muted">Vietnam Japan University, VNU Hanoi</span><br />GPA 3.73/4.00; ranked 1st of 60; Best Undergraduate Thesis (9.0/10) on generative AI adoption in Japanese language education.</div></div>
+        <div class="cv-entry"><span class="cv-date">Sep 2023–Sep 2024</span><div><strong>Japanese Language and Culture Research Program</strong> · <span class="muted">University of Tsukuba, Japan</span><br />MEXT Scholar; independent research on campus internationalisation.</div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">02 /</span>Publications &amp; Manuscripts</h2><a class="sec-meta no-print" href="./publications.html">SEARCHABLE ARCHIVE →</a></div>
+        <div class="cv-sub a">Peer-Reviewed Published (06)</div>
+        <div class="cv-pub"><span class="pub-id p">[P01]</span><div>Nguyen Thi, M. L., Le Thi Thu, H., Pham, T. V., La, P. T., Mai, K. T., <span class="me">Vu, N. Q. D.</span>, &amp; Pham, H.-H. (2026). Bibliometric analysis of bibliometric studies: Exploring trends in educational research from 1978 to 2025. <em>Journal of Interdisciplinary Studies in Education</em>, <em>15</em>(10). <a href="https://doi.org/10.32674/kp8cb643" target="_blank" rel="noopener">doi:10.32674/kp8cb643</a></div></div>
+        <div class="cv-pub"><span class="pub-id p">[P02]</span><div>Le, T. H.-C., <span class="me">Vu, N. Q. D.</span>, Nguyen, T. B.-A., Dinh, D.-T., Dinh, V.-H., Nguyen, T. M., &amp; Pham, H.-H. (2026). Learning at a distance in non-western context: How distant students perceive quality of higher education in Vietnam. <em>Policy Futures in Education</em>, <em>24</em>(1), 105–121. <a href="https://doi.org/10.1177/14782103251348085" target="_blank" rel="noopener">doi:10.1177/14782103251348085</a></div></div>
+        <div class="cv-pub"><span class="pub-id p">[P03]</span><div>Nguyễn, L. C., Phạm, T. O., <span class="me">Vũ, N. Q. D.</span>, Nguyễn, T. T., &amp; Tạ, H. C. (2026). Học vi mô trong đào tạo giáo viên [Microlearning in teacher education]. <em>Tạp chí Giáo dục</em>, <em>26</em>(16), 43–50.</div></div>
+        <div class="cv-pub"><span class="pub-id p">[P04]</span><div>Nguyen, H.-B., <span class="me">Vu, N. Q. D.</span>, Dinh, D.-T., &amp; Pham, H.-H. (2025). Quality assurance in distance higher education: A bibliometric study (1993–2024). <em>Electronic Journal of e-Learning</em>, <em>23</em>(1), 34–52. <a href="https://doi.org/10.34190/ejel.23.1.3632" target="_blank" rel="noopener">doi:10.34190/ejel.23.1.3632</a></div></div>
+        <div class="cv-pub"><span class="pub-id p">[P05]</span><div>Lê, T. T. T., Nguyễn, T. T. H., <span class="me">Vũ, N. Q. D.</span>, &amp; Phạm, H. H. (2025). Đề xuất khung năng lực khoa học mở [Open science competency framework]. <em>Tạp chí Giáo dục</em>, <em>25</em>(14), 1–6.</div></div>
+        <div class="cv-pub"><span class="pub-id p">[P06]</span><div>Nguyen, M. T., <span class="me">Vu, N. Q. D.</span>, Nguyen, H. T., &amp; Vu, T. P. T. (2024). Mapping the landscape of continuing education research in Asia (1972–2023). <em>Problems of Education in the 21st Century</em>, <em>82</em>(5), 687–707. <a href="https://doi.org/10.33225/pec/24.82.687" target="_blank" rel="noopener">doi:10.33225/pec/24.82.687</a></div></div>
+        <div class="cv-sub">Accepted (01) · Authored Book (01)</div>
+        <div class="cv-pub"><span class="pub-id">[A01]</span><div>Nguyen, T.-T., Hoang, T. T., Do, T. T., Hoang, T. N., <span class="me">Vu, N. Q. D.</span>, &amp; Le, T. B. T. T. Real-life context in instructional practice (RCIP): Pre-service mathematics teachers. <em>Croatian Journal of Education</em>. Accepted Sep 2026.</div></div>
+        <div class="cv-pub"><span class="pub-id">[B01]</span><div>Nguyen, L. C., <span class="me">Vu, N. Q. D.</span>, Pham, H. H., &amp; Phan, T. T. T. (2024). <em>Giáo dục và Khoa học mở</em> [Open Education and Science]. VNU Hanoi Press. ISBN 978-604-369-424-6. Finalist, OEA 2025.</div></div>
+        <div class="cv-sub">Sole-Authored Working Papers (04) · Under Review (02)</div>
+        <div class="cv-pub"><span class="pub-id">[W01]</span><div><span class="me">Vu, N. Q. D.</span> Governing AI in Vietnamese general education (2017–2026): A poststructural policy analysis (WPR, 10 instruments).</div></div>
+        <div class="cv-pub"><span class="pub-id">[W02]</span><div><span class="me">Vu, N. Q. D.</span> Future leaders, citizens, or consumers? Shifting graduate identities in Vietnamese university recruitment discourse (2016–2026).</div></div>
+        <div class="cv-pub"><span class="pub-id">[W03]</span><div><span class="me">Vu, N. Q. D.</span> Sociotechnical imaginaries of AI in education in Vietnamese online newspapers (2020–2026; 2,181 / 3,076,436 records, DSL).</div></div>
+        <div class="cv-pub"><span class="pub-id">[W04]</span><div><span class="me">Vu, N. Q. D.</span> The good, the bad, and the beauty: Vietnamese gaze on foreign education systems (2012–2026; 3,854 articles).</div></div>
+        <div class="cv-pub"><span class="pub-id">[R01]</span><div>Ha, V. D. et al., incl. <span class="me">Vu, N. Q. D.</span> (6th/7). Agentic AI in social science research. Submitted to <em>PLOS ONE</em> (Dec 2026).</div></div>
+        <div class="cv-pub"><span class="pub-id">[R02]</span><div>Nguyen, N.-T. N. et al., incl. <span class="me">Vu, N. Q. D.</span> (3rd/5). Microlearning in MOOCs (2015–2024). Revised MS submitted to <em>KM&amp;EL</em> (May 2026).</div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">03 /</span>Research Experience</h2><span class="sec-meta">2022–Present</span></div>
+        <div class="cv-entry"><span class="cv-date">Oct 2026–Present</span><div><strong>RA &amp; TA</strong> · <span class="muted">Hiroshima University</span> — Escuela Nueva review &amp; Feb 2027 Tokyo Future Design workshops (Dr. N. Sakata &amp; Dr. P. Sutoris).</div></div>
+        <div class="cv-entry"><span class="cv-date">Aug 2026–Present</span><div><strong>Research Team Member</strong> · <span class="muted">NAFOSTED / VJU Knowledge Diplomacy</span> — 19,900-word critical integrative review (100 sources).</div></div>
+        <div class="cv-entry"><span class="cv-date">Oct 2022–Present</span><div><strong>Core Team Member &amp; RA</strong> · <span class="muted">REK Institute (Reduvation), Thanh Do Univ.</span> — Led distance HE survey (<em>n</em> = 383), microlearning quasi-experiment (ANCOVA/LMM, FG <em>n</em> = 93), AI/SRL review (167 studies), and open-science library (300+ titles).</div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">04 /</span>Awards &amp; Scholarships</h2><span class="sec-meta">06 Selected</span></div>
+        <table class="aw">
+          <thead><tr><th>Award / Scholarship</th><th>Institution / Body</th><th class="yr">Year</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Best Presentation Award</strong></td><td>4th Chugoku–Shikoku Intl. Educational Development Forum</td><td class="yr">2026</td></tr>
+            <tr><td><strong>MEXT Scholarship (MA)</strong></td><td>Hiroshima University, Japan</td><td class="yr">2026–Present</td></tr>
+            <tr><td><strong>Open Education Awards (Finalist)</strong></td><td>Open Education Global</td><td class="yr">2025</td></tr>
+            <tr><td><strong>Best Undergraduate Thesis (9.0/10)</strong></td><td>Vietnam Japan University, VNU Hanoi</td><td class="yr">2025</td></tr>
+            <tr><td><strong>MEXT Scholarship (Exchange)</strong></td><td>University of Tsukuba, Japan</td><td class="yr">2023–2024</td></tr>
+            <tr><td><strong>Merit Scholarships (6 semesters)</strong></td><td>Vietnam Japan University, VNU Hanoi</td><td class="yr">2020–2023</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">05 /</span>Methods, Software &amp; Languages</h2><span class="sec-meta">Stack</span></div>
+        <div class="cv-tri">
+          <div><strong class="accent up" style="font-size:9px;">Methods</strong><br />Experimental/quasi-experimental; survey; ANCOVA; LMM; PLS-SEM &amp; CB-SEM; DSL; computational content analysis; bibliometrics; mixed methods; Bacchi's WPR.</div>
+          <div><strong class="accent up" style="font-size:9px;">Software</strong><br />R (tidyverse, lme4, lavaan, seminr, ggplot2); Python; Stata; SmartPLS; VOSviewer; bibliometrix; Quarto; Git; OSF.</div>
+          <div><strong class="accent up" style="font-size:9px;">Languages</strong><br />Vietnamese (native); English (academic working proficiency, IELTS Apr 2027); Japanese (JLPT N2).</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2><span class="sec-num">06 /</span>References</h2><span class="sec-meta">On Request</span></div>
+        <p style="margin:0;font-size:10.4px;" class="muted"><em>References available upon request.</em></p>
+      </section>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span><a href="./writing.html" style="text-decoration:none;">← WRITING &amp; TALKS</a> · PRINT-SAFE A4 CV</span>
+    <span>JST+09 <strong id="ft-jst">--:--:--</strong> · ICT+07 <strong id="ft-ict">--:--:--</strong></span>
+  </footer>
+
+  <script src="./assets/site.js"></script>
+</body>
+</html>

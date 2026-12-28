@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Searchable publications archive, book, and working papers of Vu Nguyen Quang Duy." />
+  <meta property="og:title" content="Publications — Vu Nguyen Quang Duy" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <title>02 / PUBLICATIONS — VU NGUYEN QUANG DUY</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-nav-wrap">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="nav-brand" href="./index.html"><span class="nav-dot"></span><span>VNQD // FUTURES</span></a>
+      <div class="nav-links">
+        <a href="./index.html">00/ Home</a>
+        <a href="./research.html">01/ Research</a>
+        <a href="./publications.html" class="active">02/ Publications</a>
+        <a href="./writing.html">03/ Writing</a>
+        <a href="./cv.html">04/ CV</a>
+      </div>
+      <div class="nav-tools">
+        <button class="cmdk-btn" data-cmdk-btn title="Command palette (Cmd+K or /)">⌘K</button>
+        <div class="seg" role="group" aria-label="Theme">
+          <button data-theme-btn="paper" class="active">PAPER</button>
+          <button data-theme-btn="eink">E-INK</button>
+          <button data-theme-btn="ink">INK</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="page-sheet">
+      <header class="page-header">
+        <div>
+          <div class="kicker">02 / PUBLICATIONS ARCHIVE</div>
+          <h1 class="page-title">Published Work, Book &amp; Active Pipeline</h1>
+          <p class="page-lead">Searchable bibliography with one-click APA 7th citation copy and direct DOI/publisher links.</p>
+        </div>
+        <div>
+          <div class="hist-grid" aria-label="Output count by year">
+            <div class="hist-col"><span style="font-size:9.5px;font-weight:700;">2</span><div class="hist-bar" style="height:26%;"></div><span class="hist-lbl">2024</span></div>
+            <div class="hist-col"><span style="font-size:9.5px;font-weight:700;">2</span><div class="hist-bar" style="height:26%;"></div><span class="hist-lbl">2025</span></div>
+            <div class="hist-col"><span style="font-size:9.5px;font-weight:700;">5+</span><div class="hist-bar hi" style="height:66%;"></div><span class="hist-lbl">2026</span></div>
+            <div class="hist-col"><span style="font-size:9.5px;font-weight:700;">4W</span><div class="hist-bar" style="height:52%;background-image:var(--hatch-ink);background-color:transparent;border:1px solid var(--ink);"></div><span class="hist-lbl">PIPE</span></div>
+          </div>
+          <div class="muted" style="font-size:9px;margin-top:4px;text-align:right;">2024: 1 ART + 1 BOOK · 2026: 3 PUB + 1 ACC + 1 SUB</div>
+        </div>
+      </header>
+
+      <section class="section-block">
+        <div class="pub-toolbar">
+          <div class="seg" role="group" aria-label="Filter publications">
+            <button data-cat-btn="all" class="active">ALL (14)</button>
+            <button data-cat-btn="pub">PUBLISHED (6)</button>
+            <button data-cat-btn="acc">ACCEPTED / BOOK (2)</button>
+            <button data-cat-btn="work">WORKING (4)</button>
+            <button data-cat-btn="rev">REVIEW (2)</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="search" id="pub-search" class="pub-search" placeholder="Filter by title, journal, method, year..." aria-label="Search publications" />
+            <span class="muted" id="pub-count" style="font-size:9.5px;white-space:nowrap;">14 SHOWN</span>
+          </div>
+        </div>
+
+        <div id="pub-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span><a href="./research.html" style="text-decoration:none;">← RESEARCH</a> · <a href="./writing.html" style="text-decoration:none;">NEXT: WRITING &amp; TALKS →</a></span>
+    <span>JST+09 <strong id="ft-jst">--:--:--</strong> · ICT+07 <strong id="ft-ict">--:--:--</strong></span>
+  </footer>
+
+  <script src="./assets/site.js"></script>
+  <script>
+    (() => {
+      const PUBS = [
+        { id: "P01", cat: "pub", year: "2026",
+          html: 'Nguyen Thi, M. L., Le Thi Thu, H., Pham, T. V., La, P. T., Mai, K. T., <span class="me">Vu, N. Q. D.</span>, &amp; Pham, H.-H. (2026). Bibliometric analysis of bibliometric studies: Exploring trends in educational research from 1978 to 2025. <em>Journal of Interdisciplinary Studies in Education</em>, <em>15</em>(10).',
+          apa: "Nguyen Thi, M. L., Le Thi Thu, H., Pham, T. V., La, P. T., Mai, K. T., Vu, N. Q. D., & Pham, H.-H. (2026). Bibliometric analysis of bibliometric studies: Exploring trends in educational research from 1978 to 2025. Journal of Interdisciplinary Studies in Education, 15(10). https://doi.org/10.32674/kp8cb643",
+          link: "https://doi.org/10.32674/kp8cb643", linkLbl: "DOI ↗" },
+        { id: "P02", cat: "pub", year: "2026",
+          html: 'Le, T. H.-C., <span class="me">Vu, N. Q. D.</span>, Nguyen, T. B.-A., Dinh, D.-T., Dinh, V.-H., Nguyen, T. M., &amp; Pham, H.-H. (2026). Learning at a distance in non-western context: How distant students perceive quality of higher education in Vietnam. <em>Policy Futures in Education</em>, <em>24</em>(1), 105–121.',
+          apa: "Le, T. H.-C., Vu, N. Q. D., Nguyen, T. B.-A., Dinh, D.-T., Dinh, V.-H., Nguyen, T. M., & Pham, H.-H. (2026). Learning at a distance in non-western context: How distant students perceive quality of higher education in Vietnam. Policy Futures in Education, 24(1), 105-121. https://doi.org/10.1177/14782103251348085",
+          link: "https://doi.org/10.1177/14782103251348085", linkLbl: "DOI ↗" },
+        { id: "P03", cat: "pub", year: "2026",
+          html: 'Nguyễn, L. C., Phạm, T. O., <span class="me">Vũ, N. Q. D.</span>, Nguyễn, T. T., &amp; Tạ, H. C. (2026). Học vi mô trong đào tạo giáo viên: Ưu điểm, giới hạn và điều kiện triển khai từ góc nhìn sinh viên sư phạm [Microlearning in teacher education]. <em>Tạp chí Giáo dục</em> [Vietnam Journal of Education], <em>26</em>(16), 43–50.',
+          apa: "Nguyễn, L. C., Phạm, T. O., Vũ, N. Q. D., Nguyễn, T. T., & Tạ, H. C. (2026). Học vi mô trong đào tạo giáo viên: Ưu điểm, giới hạn và điều kiện triển khai từ góc nhìn sinh viên sư phạm. Tạp chí Giáo dục, 26(16), 43-50. https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/6439",
+          link: "https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/6439", linkLbl: "URL ↗" },
+        { id: "P04", cat: "pub", year: "2025",
+          html: 'Nguyen, H.-B., <span class="me">Vu, N. Q. D.</span>, Dinh, D.-T., &amp; Pham, H.-H. (2025). Quality assurance in distance higher education: A bibliometric study of Scopus-indexed publications between 1993 and 2024. <em>Electronic Journal of e-Learning</em>, <em>23</em>(1), 34–52.',
+          apa: "Nguyen, H.-B., Vu, N. Q. D., Dinh, D.-T., & Pham, H.-H. (2025). Quality assurance in distance higher education: A bibliometric study of Scopus-indexed publications between 1993 and 2024. Electronic Journal of e-Learning, 23(1), 34-52. https://doi.org/10.34190/ejel.23.1.3632",
+          link: "https://doi.org/10.34190/ejel.23.1.3632", linkLbl: "DOI ↗" },
+        { id: "P05", cat: "pub", year: "2025",
+          html: 'Lê, T. T. T., Nguyễn, T. T. H., <span class="me">Vũ, N. Q. D.</span>, &amp; Phạm, H. H. (2025). Đề xuất khung năng lực khoa học mở cho các nhà nghiên cứu và thực hành giáo dục tại Việt Nam [Open science competency framework]. <em>Tạp chí Giáo dục</em>, <em>25</em>(14), 1–6.',
+          apa: "Lê, T. T. T., Nguyễn, T. T. H., Vũ, N. Q. D., & Phạm, H. H. (2025). Đề xuất khung năng lực khoa học mở cho các nhà nghiên cứu và thực hành giáo dục tại Việt Nam. Tạp chí Giáo dục, 25(14), 1-6. https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/3654",
+          link: "https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/3654", linkLbl: "URL ↗" },
+        { id: "P06", cat: "pub", year: "2024",
+          html: 'Nguyen, M. T., <span class="me">Vu, N. Q. D.</span>, Nguyen, H. T., &amp; Vu, T. P. T. (2024). Mapping the landscape of continuing education research in Asia: A bibliometric analysis of Scopus-indexed publications from 1972 to 2023. <em>Problems of Education in the 21st Century</em>, <em>82</em>(5), 687–707.',
+          apa: "Nguyen, M. T., Vu, N. Q. D., Nguyen, H. T., & Vu, T. P. T. (2024). Mapping the landscape of continuing education research in Asia: A bibliometric analysis of Scopus-indexed publications from 1972 to 2023. Problems of Education in the 21st Century, 82(5), 687-707. https://doi.org/10.33225/pec/24.82.687",
+          link: "https://doi.org/10.33225/pec/24.82.687", linkLbl: "DOI ↗" },
+        { id: "A01", cat: "acc", year: "2026",
+          html: 'Nguyen, T.-T., Hoang, T. T., Do, T. T., Hoang, T. N., <span class="me">Vu, N. Q. D.</span>, &amp; Le, T. B. T. T. The relations between knowledge, beliefs, and intentions to use the real-life context in instructional practice (RCIP): Insights from pre-service mathematics teachers. <em>Croatian Journal of Education</em>. Accepted September 2026 (forthcoming).',
+          apa: "Nguyen, T.-T., Hoang, T. T., Do, T. T., Hoang, T. N., Vu, N. Q. D., & Le, T. B. T. T. (forthcoming). The relations between knowledge, beliefs, and intentions to use the real-life context in instructional practice (RCIP): Insights from pre-service mathematics teachers. Croatian Journal of Education." },
+        { id: "B01", cat: "acc", year: "2024", badge: "OEA 2025 FINALIST",
+          html: 'Nguyen, L. C., <span class="me">Vu, N. Q. D.</span>, Pham, H. H., &amp; Phan, T. T. T. (2024). <em>Giáo dục và Khoa học mở: Cẩm nang dành cho giảng viên và nhà nghiên cứu</em> [Open Education and Science: A Handbook for Teachers and Researchers]. Vietnam National University Hanoi Press. ISBN 978-604-369-424-6.',
+          apa: "Nguyen, L. C., Vu, N. Q. D., Pham, H. H., & Phan, T. T. T. (2024). Giáo dục và Khoa học mở: Cẩm nang dành cho giảng viên và nhà nghiên cứu. Vietnam National University Hanoi Press. ISBN 978-604-369-424-6." },
+        { id: "W01", cat: "work", year: "2027",
+          html: '<span class="me">Vu, N. Q. D.</span> Governing artificial intelligence in Vietnamese general education (2017–2026): A poststructural policy analysis. Sole author · Drafted through Methods (Bacchi\'s WPR, 10 policy instruments).',
+          apa: "Vu, N. Q. D. (in preparation). Governing artificial intelligence in Vietnamese general education (2017-2026): A poststructural policy analysis." },
+        { id: "W02", cat: "work", year: "2026",
+          html: '<span class="me">Vu, N. Q. D.</span> Future leaders, citizens, or consumers? Shifting graduate identities in Vietnamese university recruitment discourse (2016–2026). Sole author · Complete manuscript.',
+          apa: "Vu, N. Q. D. (in preparation). Future leaders, citizens, or consumers? Shifting graduate identities in Vietnamese university recruitment discourse (2016-2026)." },
+        { id: "W03", cat: "work", year: "2026",
+          html: '<span class="me">Vu, N. Q. D.</span> Sociotechnical imaginaries of artificial intelligence in education in Vietnamese online newspapers (2020–2026). Sole author · 2,181 / 3,076,436 records · DSL.',
+          apa: "Vu, N. Q. D. (in preparation). Sociotechnical imaginaries of artificial intelligence in education in Vietnamese online newspapers (2020-2026)." },
+        { id: "W04", cat: "work", year: "2026",
+          html: '<span class="me">Vu, N. Q. D.</span> The good, the bad, and the beauty: A longitudinal analysis of the Vietnamese gaze on foreign education systems in public communication (2012–2026). Sole author · 3,854 articles across 6 outlets.',
+          apa: "Vu, N. Q. D. (in preparation). The good, the bad, and the beauty: A longitudinal analysis of the Vietnamese gaze on foreign education systems in public communication (2012-2026)." },
+        { id: "R01", cat: "rev", year: "2026",
+          html: 'Ha, V. D., Kim, M. T., Le, K. Q., Pham, T. Q., Do, M. H., <span class="me">Vu, N. Q. D.</span>, &amp; Tran, T. Agentic artificial intelligence in social science research: A bibliometric review and qualitative content analysis. Submitted to <em>PLOS ONE</em> (December 2026; 6th of 7).',
+          apa: "Ha, V. D., Kim, M. T., Le, K. Q., Pham, T. Q., Do, M. H., Vu, N. Q. D., & Tran, T. (under review). Agentic artificial intelligence in social science research: A bibliometric review and qualitative content analysis. PLOS ONE." },
+        { id: "R02", cat: "rev", year: "2026",
+          html: 'Nguyen, N.-T. N., Nguyen, L.-C., <span class="me">Vu, N. Q. D.</span>, Vu, C.-T., &amp; Pham, H.-H. Integrating microlearning into massive open online courses (MOOCs): A systematic review of Scopus-indexed papers (2015–2024). Revised manuscript submitted to <em>Knowledge Management &amp; E-Learning</em> (May 2026; 3rd of 5).',
+          apa: "Nguyen, N.-T. N., Nguyen, L.-C., Vu, N. Q. D., Vu, C.-T., & Pham, H.-H. (under review). Integrating microlearning into massive open online courses (MOOCs): A systematic review of Scopus-indexed papers (2015-2024). Knowledge Management & E-Learning." }
+      ];
+
+      let activeCat = "all";
+      const listEl = document.getElementById("pub-list");
+      const searchEl = document.getElementById("pub-search");
+      const countEl = document.getElementById("pub-count");
+
+      const render = () => {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = PUBS.filter((p) => {
+          const catOk = activeCat === "all" || p.cat === activeCat;
+          const qOk = !q || (p.apa + " " + p.id + " " + p.year).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        countEl.textContent = `${filtered.length} SHOWN`;
+        listEl.innerHTML = filtered.map((p) => `
+          <div class="pub-row">
+            <span class="pub-id ${p.cat === "pub" ? "p" : ""}">[${p.id}]</span>
+            <div>${p.html}${p.badge ? ` <span class="mini-tag award">${p.badge}</span>` : ""}</div>
+            <div class="pub-actions">
+              ${p.link ? `<a class="mini-tag" href="${p.link}" target="_blank" rel="noopener">${p.linkLbl}</a>` : ""}
+              <button class="mini-tag" data-copy="${encodeURIComponent(p.apa)}">COPY APA</button>
+            </div>
+          </div>
+        `).join("") || `<div class="muted" style="padding:14px 0;">No matching entries.</div>`;
+
+        listEl.querySelectorAll("[data-copy]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.copy));
+              btn.textContent = "COPIED ✓";
+              setTimeout(() => { btn.textContent = "COPY APA"; }, 1400);
+            } catch (_) {
+              btn.textContent = "ERR";
+            }
+          });
+        });
+      };
+
+      document.querySelectorAll("[data-cat-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.catBtn;
+          document.querySelectorAll("[data-cat-btn]").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+      searchEl.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
