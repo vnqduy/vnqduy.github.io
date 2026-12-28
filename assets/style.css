@@ -750,6 +750,84 @@ svg a.cone-pin:hover text { fill: var(--accent); text-decoration: underline; }
 }
 .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Subpage ASCII Banner (WAVE / LATTICE) */
+.ascii-banner-wrap {
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--bg);
+  overflow: hidden;
+  padding: 6px 10px;
+}
+.ascii-banner-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--stone);
+}
+pre.ascii-banner {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(6.6px, 0.98vw, 11px);
+  line-height: 1.05;
+  color: var(--ink);
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* ADuBiz Essay Index */
+.essay-row {
+  display: grid;
+  grid-template-columns: 82px 1fr auto;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--stone);
+  font-size: 10.6px;
+  align-items: baseline;
+}
+.essay-row:last-child { border-bottom: none; }
+.essay-row a { text-decoration: none; }
+.essay-row a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 640px) { .essay-row { grid-template-columns: 74px 1fr; } .essay-out { display: none; } }
+
+/* Speculative Deck (Lab Page) */
+.deck-box {
+  border: 1.5px solid var(--ink);
+  padding: 20px 22px;
+  background: var(--surface-alt);
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.deck-q {
+  font-size: clamp(14px, 2vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--ink);
+}
+@media (max-width: 680px) { .swatch-grid { grid-template-columns: repeat(2, 1fr); } }
+.swatch {
+  padding: 12px 10px;
+  border-right: 1px solid var(--stone);
+  font-size: 9.5px;
+}
+.swatch:last-child { border-right: none; }
+.swatch-block {
+  height: 28px;
+  border: 1px solid var(--ink);
+  margin-bottom: 6px;
+}
+
 /* Footer */
 .site-footer {
   max-width: 1280px;

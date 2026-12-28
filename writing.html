@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Conferences, invited dialogue, public scholarship, teaching, and peer review of Vu Nguyen Quang Duy." />
-  <meta property="og:title" content="Writing & Talks — Vu Nguyen Quang Duy" />
+  <meta name="description" content="Conferences, invited dialogue, 31 verified ADuBiz essays, teaching, and peer review of Vu Nguyen Quang Duy." />
+  <meta property="og:title" content="Writing &amp; Talks — Vu Nguyen Quang Duy" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <title>03 / WRITING &amp; TALKS — VU NGUYEN QUANG DUY</title>
   <link rel="stylesheet" href="./assets/style.css" />
@@ -19,6 +19,7 @@
         <a href="./publications.html">02/ Publications</a>
         <a href="./writing.html" class="active">03/ Writing</a>
         <a href="./cv.html">04/ CV</a>
+        <a href="./lab.html">05/ Lab</a>
       </div>
       <div class="nav-tools">
         <button class="cmdk-btn" data-cmdk-btn title="Command palette (Cmd+K or /)">⌘K</button>
@@ -40,10 +41,19 @@
           <p class="page-lead">Translating research on AI in education, open science, and research integrity across academic forums, bilateral dialogue, and Vietnamese public commentary.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-          <a class="btn primary" href="https://adubiz.edu.vn/author/duyvu/" target="_blank" rel="noopener">ADuBiz Archive (32) ↗</a>
+          <a class="btn primary" href="https://adubiz.edu.vn/author/duyvu/" target="_blank" rel="noopener">ADuBiz Author Page ↗</a>
           <a class="btn" href="./cv.html">Full CV →</a>
         </div>
       </header>
+
+      <!-- CALM ASCII LATTICE BANNER -->
+      <div class="ascii-banner-wrap">
+        <div class="ascii-banner-meta">
+          <span>LATTICE // PUBLIC DISCOURSE HORIZON</span>
+          <span>2023 → 2050</span>
+        </div>
+        <pre class="ascii-banner" data-ascii-banner="lattice" aria-hidden="true"></pre>
+      </div>
 
       <section class="section-block reveal">
         <div class="sec-head">
@@ -78,56 +88,54 @@
         </div>
       </section>
 
+      <!-- FULL VERIFIED ADUBIZ ARCHIVE -->
       <section class="section-block reveal">
         <div class="sec-head">
-          <h2><span class="sec-num">03B /</span>Public Scholarship &amp; Open Science</h2>
-          <span class="sec-meta">32+ Articles · 1 Handbook</span>
+          <h2><span class="sec-num">03B /</span>ADuBiz Archive (Verified · 31 Unique Essays)</h2>
+          <span class="sec-meta">AUTHOR: DUY VŨ · 2023–2026</span>
         </div>
-        <div class="card-grid-3">
-          <a class="grid-cell" href="https://adubiz.edu.vn/author/duyvu/" target="_blank" rel="noopener">
-            <span class="cell-code">2023–PRESENT</span>
-            <span class="cell-title">ADuBiz Column</span>
-            <span class="cell-desc">32 articles covering AI in education, open science, research integrity, and scholarly publishing for Vietnamese researchers and educators.</span>
-            <span class="cell-foot"><span>CONTRIBUTING AUTHOR</span><span>READ ↗</span></span>
-          </a>
-          <div class="grid-cell">
-            <span class="cell-code">2024 · OEA 2025 FINALIST</span>
-            <span class="cell-title">Open Education &amp; Science Handbook</span>
-            <span class="cell-desc">Co-authored <em>Giáo dục và Khoa học mở</em> (VNU Hanoi Press, ISBN 978-604-369-424-6). EASE Awards nomination (2024); supported an OA library of 300+ titles.</span>
-            <span class="cell-foot"><span>AUTHORED BOOK</span><span>VNU PRESS</span></span>
+        <div class="pub-toolbar">
+          <div class="seg" role="group" aria-label="Filter essays by year">
+            <button data-yr="all" class="active">ALL</button>
+            <button data-yr="2026">2026</button>
+            <button data-yr="2025">2025</button>
+            <button data-yr="2024">2024</button>
+            <button data-yr="2023">2023</button>
           </div>
-          <div class="grid-cell">
-            <span class="cell-code">2023–2024 · PRESS</span>
-            <span class="cell-title">National Commentary</span>
-            <span class="cell-desc">Published commentary in <em>Báo Khoa học &amp; Phát triển</em> (2024) and <em>Báo Giáo dục và Thời đại</em> (2023) bridging research and public debate.</span>
-            <span class="cell-foot"><span>COMMENTARY</span><span>VIETNAM</span></span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="search" id="essay-search" class="pub-search" placeholder="Search essays (AI, Scopus, bình duyệt, mở)..." aria-label="Search ADuBiz essays" />
+            <span class="muted" id="essay-count" style="font-size:9.5px;white-space:nowrap;">31 SHOWN</span>
           </div>
+        </div>
+        <div id="essay-list" style="border-top:1px solid var(--ink);"></div>
+        <div class="muted" style="font-size:9.5px;margin-top:8px;">
+          Note: ADuBiz lists 32 posts under author <em>Duy Vũ</em> (1 duplicate URL omitted here). Print/press commentary in <em>Báo Khoa học &amp; Phát triển</em> (2024) and <em>Báo Giáo dục và Thời đại</em> (2023) is listed in CV pending direct URL verification.
         </div>
       </section>
 
       <section class="section-block reveal">
         <div class="sec-head">
-          <h2><span class="sec-num">03C /</span>Teaching, Mentoring &amp; Peer Review</h2>
+          <h2><span class="sec-num">03C /</span>Open Science Handbook, Teaching &amp; Peer Review</h2>
           <span class="sec-meta">2021–2026</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
           <div>
-            <div class="up accent" style="font-size:9.5px;font-weight:700;margin-bottom:6px;">Teaching &amp; Coaching</div>
+            <div class="up accent" style="font-size:9.5px;font-weight:700;margin-bottom:6px;">Handbook &amp; Teaching</div>
+            <div class="pub-row" style="grid-template-columns:76px 1fr;">
+              <span class="muted">2024</span>
+              <div><strong><em>Giáo dục và Khoa học mở</em></strong> (VNU Hanoi Press, ISBN 978-604-369-424-6). Finalist, OEA 2025; EASE Awards nom. 2024.</div>
+            </div>
             <div class="pub-row" style="grid-template-columns:76px 1fr;">
               <span class="muted">2026</span>
-              <div><strong>Co-Coach, Educational Experimental Research (EMER)</strong> · Research Coach in Social Sciences (4 sessions, 10h curriculum on causal inference, validity, open science).</div>
+              <div><strong>Co-Coach, EMER</strong> · Research Coach in Social Sciences (4 sessions, 10h curriculum on causal inference, validity, open science).</div>
             </div>
             <div class="pub-row" style="grid-template-columns:76px 1fr;">
               <span class="muted">Sep–Oct 25</span>
               <div><strong>Teaching Assistant</strong> · SEM &amp; Survey Research Design, REK Institute.</div>
             </div>
-            <div class="pub-row" style="grid-template-columns:76px 1fr;">
-              <span class="muted">Jul 2023</span>
-              <div><strong>Teaching Assistant</strong> · Research Methodology, Vietnam Japan University.</div>
-            </div>
             <div class="pub-row" style="grid-template-columns:76px 1fr;border-bottom:none;">
-              <span class="muted">2021–2022</span>
-              <div><strong>Academic Mentor</strong> · Statistics (R), Vietnam Japan University.</div>
+              <span class="muted">2021–2023</span>
+              <div><strong>TA &amp; Mentor</strong> · Research Methodology &amp; Statistics (R), Vietnam Japan University.</div>
             </div>
           </div>
           <div>
@@ -151,10 +159,43 @@
   </main>
 
   <footer class="site-footer">
-    <span><a href="./publications.html" style="text-decoration:none;">← PUBLICATIONS</a> · <a href="./cv.html" style="text-decoration:none;">NEXT: FULL CV →</a></span>
+    <span><a href="./publications.html" style="text-decoration:none;">← PUBLICATIONS</a> · <a href="./cv.html" style="text-decoration:none;">NEXT: CV →</a></span>
     <span>JST+09 <strong id="ft-jst">--:--:--</strong> · ICT+07 <strong id="ft-ict">--:--:--</strong></span>
   </footer>
 
   <script src="./assets/site.js"></script>
+  <script src="./assets/banners.js"></script>
+  <script>
+    (() => {
+      const ESSAYS = [{"date": "2026-10-06", "title": "AI và Giáo dục: Những cỗ máy mới, những hy vọng cũ", "url": "https://adubiz.edu.vn/ai-va-giao-duc-nhung-co-may-moi-nhung-hy-vong-cu/"}, {"date": "2026-06-08", "title": "Paper Mills – Các “lò” sản xuất bài báo hoạt động như thế nào?", "url": "https://adubiz.edu.vn/paper-mills-cac-lo-san-xuat-bai-bao-hoat-dong-nhu-the-nao/"}, {"date": "2026-05-25", "title": "Cuộc đua của định mệnh: Phía sau những đấu trường học thuật khốc liệt nhất thế giới", "url": "https://adubiz.edu.vn/cuoc-dua-cua-dinh-menh-phia-sau-nhung-dau-truong-hoc-thuat-khoc-liet-nhat-the-gioi/"}, {"date": "2025-06-25", "title": "Vì sao không nên tin vào các công cụ kiểm tra AI?", "url": "https://adubiz.edu.vn/vi-sao-khong-nen-tin-vao-cac-cong-cu-kiem-tra-ai/"}, {"date": "2024-10-12", "title": "Nghiên cứu sáng tỏ các mô hình hợp tác giữa con người và AI trong việc viết các văn bản học thuật", "url": "https://adubiz.edu.vn/nghien-cuu-sang-to-cac-mo-hinh-hop-tac-giua-con-nguoi-va-ai-trong-viec-viet-cac-van-ban-hoc-thuat/"}, {"date": "2024-09-25", "title": "Lật tẩy lớp mặt nạ của kẻ săn mồi: predatoryreports.org", "url": "https://adubiz.edu.vn/lat-tay-lop-mat-na-cua-ke-san-moi-predatoryreports-org/"}, {"date": "2024-08-28", "title": "Thiếu những thử nghiệm thực tiễn đã làm dấy lên những tranh cãi về bình duyệt mở", "url": "https://adubiz.edu.vn/thieu-nhung-thu-nghiem-thuc-tien-da-lam-day-len-nhung-tranh-cai-ve-binh-duyet-mo/"}, {"date": "2024-08-21", "title": "AI sẽ tiếp tục “học” như thế nào?", "url": "https://adubiz.edu.vn/ai-se-tiep-tuc-hoc-nhu-the-nao/"}, {"date": "2024-08-01", "title": "Nghiên cứu về chất lượng đội ngũ giảng viên và vai trò của cơ chế đảm bảo chất lượng tại Việt Nam", "url": "https://adubiz.edu.vn/nghien-cuu-ve-chat-luong-doi-ngu-giang-vien-va-vai-tro-cua-co-che-dam-bao-chat-luong-tai-viet-nam/"}, {"date": "2024-07-14", "title": "Động cơ trong việc chọn điểm đến của các nghiên cứu sinh tiến sĩ Việt Nam", "url": "https://adubiz.edu.vn/dong-co-trong-viec-chon-diem-den-cua-cac-nghien-cuu-sinh-tien-si-viet-nam/"}, {"date": "2024-06-18", "title": "ChatGPT đang cho thấy hệ thống xin tài trợ đề tài đã lỗi thời", "url": "https://adubiz.edu.vn/chatgpt-dang-cho-thay-he-thong-xin-tai-tro-de-tai-da-loi-thoi/"}, {"date": "2024-06-13", "title": "Kế hoạch đầy tham vọng tiếp theo của những người tiên phong ủng hộ khoa học mở", "url": "https://adubiz.edu.vn/ke-hoach-day-tham-vong-tiep-theo-cua-nhung-nguoi-tien-phong-ung-ho-khoa-hoc-mo/"}, {"date": "2024-06-13", "title": "Một số nguyên tắc khi Bình duyệt Mở", "url": "https://adubiz.edu.vn/mot-so-nguyen-tac-khi-binh-duyet-mo/"}, {"date": "2024-06-06", "title": "Tạp chí khoa học được Scopus lập chỉ mục là gì?", "url": "https://adubiz.edu.vn/tap-chi-khoa-hoc-duoc-scopus-lap-chi-muc-la-gi/"}, {"date": "2024-06-06", "title": "Vụ vi phạm bản quyền lớn nhất trong lịch sử: hàng ngàn đầu sách của Úc bị sử dụng một cách trái phép để huấn luyện các mô hình AI", "url": "https://adubiz.edu.vn/vu-vi-pham-ban-quyen-lon-nhat-trong-lich-su-hang-ngan-dau-sach-cua-uc-bi-su-dung-mot-cach-trai-phep-de-huan-luyen-cac-mo-hinh-ai/"}, {"date": "2024-05-16", "title": "Công cụ phát hiện ChatGPT có thể phát hiện các tài liệu do AI tạo ra với độ chính xác cao", "url": "https://adubiz.edu.vn/cong-cu-phat-hien-chatgpt-co-the-phat-hien-cac-tai-lieu-do-ai-tao-ra-voi-do-chinh-xac-cao/"}, {"date": "2024-05-16", "title": "Sự trỗi dậy của chứng chỉ vi mô: sự kết thúc của các trường đại học?", "url": "https://adubiz.edu.vn/su-troi-day-cua-chung-chi-vi-mo-su-ket-thuc-cua-cac-truong-dai-hoc/"}, {"date": "2024-04-10", "title": "Tái định nghĩa “Bình thường” trong học thuật", "url": "https://adubiz.edu.vn/tai-dinh-nghia-binh-thuong-trong-hoc-thuat/"}, {"date": "2024-04-04", "title": "Nhật Bản khuyến khích các trường đại học trong nước mở chi nhánh của mình ở nước ngoài", "url": "https://adubiz.edu.vn/nhat-ban-khuyen-khich-cac-truong-dai-hoc-trong-nuoc-mo-chi-nhanh-cua-minh-o-nuoc-ngoai/"}, {"date": "2024-03-27", "title": "Thực hành nhận dạng và đối phó với tạp chí “săn mồi”: Những điều các nhà nghiên cứu cần biết trước khi nộp bản thảo", "url": "https://adubiz.edu.vn/thuc-hanh-nhan-dang-va-doi-pho-voi-tap-chi-san-moi-nhung-dieu-cac-nha-nghien-cuu-can-biet-truoc-khi-nop-ban-thao/"}, {"date": "2024-02-29", "title": "Việc kinh doanh xuất bản khoa học mang lại lợi nhuận đáng kinh ngạc có gây hại cho khoa học không?", "url": "https://adubiz.edu.vn/viec-kinh-doanh-xuat-ban-khoa-hoc-mang-lai-loi-nhuan-dang-kinh-ngac-co-gay-hai-cho-khoa-hoc-khong/"}, {"date": "2024-02-22", "title": "Sự trỗi dậy của trích dẫn công bằng: hướng tới một viễn cảnh trích dẫn công bằng hơn", "url": "https://adubiz.edu.vn/su-troi-day-cua-trich-dan-cong-bang-huong-toi-mot-vien-canh-trich-dan-cong-bang-hon/"}, {"date": "2024-01-24", "title": "Giới thiệu Bộ Hướng dẫn của Turnitin về sử dụng AI trong lớp học", "url": "https://adubiz.edu.vn/gioi-thieu-bo-huong-dan-cua-turnitin-ve-su-dung-ai-trong-lop-hoc/"}, {"date": "2023-12-26", "title": "Tại sao mô hình học tập hỗn hợp (vẫn còn) cần thiết?", "url": "https://adubiz.edu.vn/tai-sao-mo-hinh-hoc-tap-hon-hop-van-con-can-thiet/"}, {"date": "2023-12-18", "title": "Giới thiệu về PeeryView: Một mô hình bình duyệt “kiểu mới”", "url": "https://adubiz.edu.vn/gioi-thieu-ve-peeryview-mot-mo-hinh-binh-duyet-kieu-moi/"}, {"date": "2023-12-14", "title": "Giáo dục vì sự Phát triển Bền vững – Khái niệm và cách tiếp cận", "url": "https://adubiz.edu.vn/giao-duc-vi-su-phat-trien-ben-vung-khai-niem-va-cach-tiep-can/"}, {"date": "2023-12-11", "title": "Phương pháp chọn mẫu ngẫu nhiên đơn giản", "url": "https://adubiz.edu.vn/phuong-phap-chon-mau-ngau-nhien-don-gian/"}, {"date": "2023-11-29", "title": "Hướng dẫn dùng Wikipedia như một công cụ giao tiếp nghiên cứu", "url": "https://adubiz.edu.vn/huong-dan-dung-wikipedia-nhu-mot-cong-cu-giao-tiep-nghien-cuu/"}, {"date": "2023-11-29", "title": "Thúc đẩy phong trào Khoa học Mở: mô hình Bình duyệt Mở độc đáo của F1000Research", "url": "https://adubiz.edu.vn/thuc-day-phong-trao-khoa-hoc-mo-mo-hinh-binh-duyet-mo-doc-dao-cua-f1000research/"}, {"date": "2023-08-27", "title": "Phí xuất bản truy cập mở đang cản trở các nhà nghiên cứu đến từ các nước đang phát triển", "url": "https://adubiz.edu.vn/phi-xuat-ban-truy-cap-mo-dang-can-tro-cac-nha-nghien-cuu-den-tu-cac-nuoc-dang-phat-trien/"}, {"date": "2023-08-27", "title": "Mô hình kinh doanh sinh lợi của xuất bản học thuật đang làm tổn hại khoa học", "url": "https://adubiz.edu.vn/mo-hinh-kinh-doanh-sinh-loi-cua-xuat-ban-hoc-thuat-dang-lam-ton-hai-khoa-hoc/"}];
+      let yr = "all";
+      const listEl = document.getElementById("essay-list");
+      const searchEl = document.getElementById("essay-search");
+      const countEl = document.getElementById("essay-count");
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+      const render = () => {
+        const q = searchEl.value.trim().toLowerCase();
+        const rows = ESSAYS.filter((e) => (yr === "all" || e.date.startsWith(yr)) && (!q || e.title.toLowerCase().includes(q)));
+        countEl.textContent = rows.length + " SHOWN";
+        listEl.innerHTML = rows.map((e) => `
+          <div class="essay-row">
+            <span class="muted nowrap">${esc(e.date)}</span>
+            <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
+            <span class="essay-out muted" style="font-size:9px;">ADUBIZ ↗</span>
+          </div>
+        `).join("") || `<div class="muted" style="padding:12px 0;">No matching essays.</div>`;
+      };
+      document.querySelectorAll("[data-yr]").forEach((b) => {
+        b.addEventListener("click", () => {
+          yr = b.dataset.yr;
+          document.querySelectorAll("[data-yr]").forEach((x) => x.classList.toggle("active", x === b));
+          render();
+        });
+      });
+      searchEl.addEventListener("input", render);
+      render();
+    })();
+  </script>
 </body>
 </html>

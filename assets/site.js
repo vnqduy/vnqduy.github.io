@@ -54,6 +54,7 @@
     { grp: "PAGES", label: "02/ Publications — Search & Copy APA", hint: "PAGE", act: () => location.href = "./publications.html" },
     { grp: "PAGES", label: "03/ Writing — Conferences & ADuBiz", hint: "PAGE", act: () => location.href = "./writing.html" },
     { grp: "PAGES", label: "04/ CV — Printable A4 Dossier", hint: "PAGE", act: () => location.href = "./cv.html" },
+    { grp: "PAGES", label: "05/ Lab — Futures Deck, Repos & Colophon", hint: "PAGE", act: () => location.href = "./lab.html" },
     { grp: "PROJECTS", label: "MA Thesis: AI in Education in Vietnam", hint: "JUMP", act: () => location.href = "./research.html#ma-thesis" },
     { grp: "PROJECTS", label: "WPR Policy: AI in General Education (2017-2026)", hint: "JUMP", act: () => location.href = "./research.html#wpr" },
     { grp: "PROJECTS", label: "AI News Imaginaries (2,181 / 3.07M records)", hint: "JUMP", act: () => location.href = "./research.html#news-ai" },
@@ -68,7 +69,8 @@
     { grp: "ACTIONS", label: "Print / Save Current Page as A4 PDF", hint: "PRINT", act: () => window.print() },
     { grp: "LINKS", label: "Google Scholar Profile", hint: "EXT ↗", act: () => window.open("https://scholar.google.com/citations?user=KNM71awAAAAJ&hl=en", "_blank", "noopener") },
     { grp: "LINKS", label: "ORCID Record", hint: "EXT ↗", act: () => window.open("https://orcid.org/0009-0005-9264-3218", "_blank", "noopener") },
-    { grp: "LINKS", label: "ADuBiz Column (32 essays)", hint: "EXT ↗", act: () => window.open("https://adubiz.edu.vn/author/duyvu/", "_blank", "noopener") }
+    { grp: "LINKS", label: "ADuBiz Column (31 unique essays)", hint: "EXT ↗", act: () => window.open("https://adubiz.edu.vn/author/duyvu/", "_blank", "noopener") },
+    { grp: "LINKS", label: "GitHub Repositories", hint: "EXT ↗", act: () => window.open("https://github.com/vnqduy", "_blank", "noopener") }
   ];
 
   let palWrap = null;

@@ -1,8 +1,7 @@
 /* =====================================================================
-   ASCII FUTURES ENGINE — TRMNL × MONOSPACE
-   Modes: [BEAM] Narrow→Wide Kamehameha Cone · [WAVE] Competing Imaginaries
-          [LATTICE] Tilted Horizon Grid 2026→2050
-   Interactive: scroll-driven + pointer steering + Cmd+K accessible
+   HOME ASCII FUTURES BEAM — CALM, ZERO-FLASH, SCROLL-DRIVEN
+   Narrow [2026: PRESENT] -> Focused Projection -> Wide Futures Cone
+   Zero invert flashes · zero random flicker · smooth architectural motion
    ===================================================================== */
 (() => {
   "use strict";
@@ -21,31 +20,21 @@
   if (!track || !pre) return;
 
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let mode = "beam"; // beam | wave | lattice
-  let aimY = 0;      // -1..1 subtle pointer aim
+  let aimY = 0;
   let aimTargetY = 0;
-
-  document.querySelectorAll("[data-amode]").forEach((b) => {
-    b.addEventListener("click", () => {
-      mode = b.dataset.amode;
-      document.querySelectorAll("[data-amode]").forEach((x) => x.classList.toggle("active", x === b));
-      if (sticky && !reduced) {
-        sticky.classList.add("epaper-flash");
-        setTimeout(() => sticky.classList.remove("epaper-flash"), 75);
-      }
-    });
-  });
+  let autoRaf = null;
 
   if (sticky) {
     sticky.addEventListener("pointermove", (e) => {
       const r = sticky.getBoundingClientRect();
-      aimTargetY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 0.45;
+      aimTargetY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 0.34;
     });
     sticky.addEventListener("pointerleave", () => { aimTargetY = 0; });
   }
 
-  const hash = (x, y, s) => {
-    const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
+  // Pure spatial hash (ZERO time flicker -> calm, readable, eye-friendly)
+  const hash = (x, y) => {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
     return n - Math.floor(n);
   };
 
@@ -67,10 +56,6 @@
     { u: 0.84, v:  0.76, pMin: 0.68, text: " ALTERNATIVE FUTURES " }
   ];
 
-  const RAMP = " .:-=+*#%@▓█";
-  let lastFlashBucket = -1;
-  let autoRaf = null;
-
   function gridSize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -88,9 +73,12 @@
     }
   }
 
-  function renderBeam(p, tSec, cols, rows) {
+  function renderFrame(p, tSec) {
+    aimY += (aimTargetY - aimY) * 0.06;
+    const { cols, rows } = gridSize();
     const cy = Math.floor(rows / 2);
     const ox = Math.floor(cols * 0.11);
+
     const charge = Math.min(1, p / 0.20);
     const beamLen = p < 0.16 ? 0 : Math.min(1, (p - 0.16) / 0.28);
     const spread = p < 0.30 ? 0.06 : Math.min(1, (p - 0.30) / 0.48);
@@ -103,57 +91,62 @@
       for (let c = 0; c < cols; c++) {
         const dx = c - ox;
         const u = Math.max(0, dx / Math.max(1, cols - ox - 2));
-        const beamCenterY = cy + aimY * u * rows * 0.34;
+        const beamCenterY = cy + aimY * u * rows * 0.30;
         const dy = r - beamCenterY;
         const dist = Math.sqrt((dx * 0.55) * (dx * 0.55) + (r - cy) * (r - cy));
-        const n = hash(c, r, Math.floor(tSec * 4) % 97);
+        const n = hash(c, r); // static per cell -> zero flicker
 
+        // Calm architectural background coordinate dots
         if (c % 14 === 0 && r % 6 === 0) row[c] = "·";
-        if (r === cy && c < ox) row[c] = (c % 3 === 0) ? "-" : "─";
+        if (r === cy && c < ox) row[c] = (c % 3 === 0) ? "─" : "-";
 
-        const chargeR = 1.6 + charge * 3.8 + Math.sin(tSec * 8) * 0.25;
-        if (dx <= 2 && dist < chargeR + 2.2) {
-          if (dist < chargeR * 0.38) row[c] = "█";
-          else if (dist < chargeR * 0.68) row[c] = charge > 0.4 ? "@" : "#";
-          else if (dist < chargeR) row[c] = dx < 0 ? "(" : "*";
-          else if (n > 0.45 && charge > 0.25) row[c] = dx < 0 ? "·" : "+";
+        // Steady origin core
+        const chargeR = 1.6 + charge * 3.4;
+        if (dx <= 2 && dist < chargeR + 1.8) {
+          if (dist < chargeR * 0.40) row[c] = "█";
+          else if (dist < chargeR * 0.72) row[c] = charge > 0.4 ? "▓" : "#";
+          else if (dist < chargeR) row[c] = dx < 0 ? "(" : "+";
+          else if (n > 0.55 && charge > 0.25) row[c] = "·";
         }
 
-        if (dx < -1 && dx > -ox && Math.abs(r - cy) <= Math.ceil(charge * 6)) {
-          const streak = (Math.abs(dx) + Math.floor(tSec * 12) + Math.abs(r - cy) * 2) % 5 === 0;
-          if (streak && Math.abs(r - cy) <= Math.abs(dx) * 0.8 + 1) row[c] = r === cy ? "»" : (r < cy ? "\\" : "/");
+        // Subtle calm focus ticks flowing toward muzzle
+        if (dx < -1 && dx > -ox && Math.abs(r - cy) <= Math.ceil(charge * 4)) {
+          const streak = (Math.abs(dx) + Math.floor(tSec * 3) + Math.abs(r - cy)) % 7 === 0;
+          if (streak && Math.abs(r - cy) <= Math.abs(dx) * 0.65 + 1) {
+            row[c] = r === cy ? "›" : (r < cy ? "\\" : "/");
+          }
         }
 
+        // Narrow -> Wide Futures Cone
         if (dx >= 0 && c <= maxX) {
-          const coreHalf = 0.85 + Math.pow(u, 1.15) * (rows * 0.08 * (1 + spread * 0.9));
+          const coreHalf = 0.8 + Math.pow(u, 1.15) * (rows * 0.075 * (1 + spread * 0.85));
           const coneHalf = (1.1 + spread * 1.4) + Math.pow(u, 1.25) * (rows * (0.10 + spread * 0.44));
           const absY = Math.abs(dy);
 
-          if (Math.abs(absY - coneHalf) < 0.75) {
+          if (Math.abs(absY - coneHalf) < 0.72) {
             row[c] = dy < 0 ? "/" : "\\";
-            if (u < 0.18 || spread < 0.2) row[c] = dy < 0 ? "‾" : "_";
+            if (u < 0.16 || spread < 0.2) row[c] = dy < 0 ? "‾" : "_";
           } else if (absY < coneHalf) {
-            const wavePhase = ((u * 9.0) - tSec * 1.1 - p * 4.5);
-            const ring = Math.abs(Math.sin(wavePhase * Math.PI)) > 0.90;
-            if (absY <= coreHalf * 0.52) {
-              const idx = fadeOut > 0.5 ? 5 : 11;
-              row[c] = ring ? "█" : (n > 0.2 ? RAMP[idx] : "▓");
-              if (u > 0.82 && beamLen > 0.95 && fadeOut < 0.4) row[c] = n > 0.4 ? ">" : "▓";
+            // Single slow, serene wave crest travelling rightward
+            const wavePhase = ((u * 4.5) - tSec * 0.28 - p * 3.0);
+            const ring = Math.abs(Math.sin(wavePhase * Math.PI)) > 0.94;
+
+            if (absY <= coreHalf * 0.50) {
+              row[c] = fadeOut > 0.45 ? "═" : (ring ? "█" : "▓");
+              if (u > 0.85 && beamLen > 0.95 && fadeOut < 0.4) row[c] = ">";
             } else if (absY <= coreHalf) {
-              row[c] = ring ? "▓" : (fadeOut > 0.4 ? "=" : (n > 0.35 ? "#" : "%"));
+              row[c] = fadeOut > 0.4 ? "=" : (ring ? "▓" : "▒");
             } else {
               const radial = (absY - coreHalf) / Math.max(0.5, coneHalf - coreHalf);
-              const density = (1 - radial) * (1 - u * 0.42) * (1 - fadeOut * 0.55);
-              if (ring && radial < 0.85 && beamLen > 0.35) row[c] = radial < 0.4 ? ")" : (dx % 2 === 0 ? "|" : ":");
-              else if (density > 0.58) row[c] = n > 0.3 ? "*" : "+";
-              else if (density > 0.36) row[c] = n > 0.35 ? "+" : "=";
-              else if (density > 0.18) row[c] = n > 0.3 ? ":" : "-";
-              else if (n > 0.42) row[c] = ".";
+              const density = (1 - radial) * (1 - u * 0.40) * (1 - fadeOut * 0.58);
+              if (ring && radial < 0.88 && beamLen > 0.35) {
+                row[c] = radial < 0.45 ? ")" : "|";
+              } else if (density > 0.55) row[c] = "+";
+              else if (density > 0.34) row[c] = "=";
+              else if (density > 0.18) row[c] = ":";
+              else if (n > 0.48) row[c] = ".";
             }
           }
-        }
-        if (beamLen > 0.05 && dx >= 1 && dx <= 4 && Math.abs(r - cy) < 5 + charge * 4) {
-          if (Math.abs(r - cy) > 2 && (r + c) % 2 === 0 && row[c] === " ") row[c] = r < cy ? "^" : "v";
         }
       }
       grid.push(row);
@@ -176,117 +169,33 @@
         if (p < lb.pMin) return;
         const x = ox + Math.floor((cols - ox - 4) * lb.u);
         const coneSpanAtU = Math.min(rows * 0.44, 2 + Math.pow(lb.u, 1.15) * rows * 0.42 * spread);
-        const y = Math.round(cy + aimY * lb.u * rows * 0.34 + lb.v * coneSpanAtU);
+        const y = Math.round(cy + aimY * lb.u * rows * 0.30 + lb.v * coneSpanAtU);
         const sx = Math.max(1, Math.min(cols - lb.text.length - 1, x - Math.floor(lb.text.length / 2)));
         if (sx + lb.text.length < maxX + 6) writeText(grid, cols, rows, y, sx, lb.text);
       });
     }
-    return { grid, spread };
-  }
-
-  function renderWave(p, tSec, cols, rows) {
-    // Three competing research sources interfering across the field: POLICY · MEDIA · TEACHERS
-    const s1 = { x: cols * 0.16, y: rows * (0.28 + aimY * 0.18) };
-    const s2 = { x: cols * 0.16, y: rows * (0.72 + aimY * 0.18) };
-    const s3 = { x: cols * 0.52, y: rows * (0.50 - aimY * 0.22) };
-    const fadeOut = p > 0.80 ? Math.min(1, (p - 0.80) / 0.18) : 0;
-    const grid = [];
-    for (let r = 0; r < rows; r++) {
-      const row = new Array(cols).fill(" ");
-      for (let c = 0; c < cols; c++) {
-        const d1 = Math.hypot((c - s1.x) * 0.5, r - s1.y);
-        const d2 = Math.hypot((c - s2.x) * 0.5, r - s2.y);
-        const d3 = Math.hypot((c - s3.x) * 0.5, r - s3.y);
-        const freq = 0.72 + p * 0.48;
-        const v = (Math.sin(d1 * freq - tSec * 3.0) + Math.sin(d2 * freq - tSec * 2.5) + Math.sin(d3 * freq - tSec * 3.4)) / 3;
-        const val = (v + 1) * 0.5 * (1 - fadeOut * 0.45);
-        const idx = Math.max(0, Math.min(RAMP.length - 1, Math.floor(val * RAMP.length)));
-        row[c] = RAMP[idx];
-      }
-      grid.push(row);
-    }
-    writeText(grid, cols, rows, Math.round(s1.y), Math.round(s1.x) - 5, " [POLICY] ");
-    writeText(grid, cols, rows, Math.round(s2.y), Math.round(s2.x) - 5, " [MEDIA] ");
-    writeText(grid, cols, rows, Math.round(s3.y), Math.round(s3.x) - 6, " [TEACHERS] ");
-    return { grid, spread: Math.min(1, p + 0.35) };
-  }
-
-  function renderLattice(p, tSec, cols, rows) {
-    // Tilted 3D perspective horizon matrix racing toward 2050
-    const horizon = Math.floor(rows * (0.34 + aimY * 0.14));
-    const vx = cols * 0.5;
-    const grid = [];
-    for (let r = 0; r < rows; r++) {
-      const row = new Array(cols).fill(" ");
-      for (let c = 0; c < cols; c++) {
-        if (r === horizon) {
-          row[c] = (c % 10 === 0) ? "◈" : "═";
-        } else if (r < horizon) {
-          // Sparse sky coordinates & projected spires
-          if (hash(c, r, 11) > 0.985) row[c] = "+";
-          else if (hash(c, r, 7) > 0.97) row[c] = "·";
-        } else {
-          const z = (rows - horizon) / Math.max(0.6, r - horizon);
-          const xProj = (c - vx) * z * 0.35;
-          const zMove = z + tSec * 1.4 + p * 8.0;
-          const isH = (zMove % 1.0) < 0.14;
-          const isV = Math.abs(xProj % 4.0) < 0.28 + z * 0.04;
-          if (isH && isV) row[c] = "┼";
-          else if (isH) row[c] = "─";
-          else if (isV) row[c] = c < vx ? "/" : (c > vx ? "\\" : "|");
-          else if (hash(c, r, Math.floor(tSec * 2)) > 0.988) row[c] = ":";
-        }
-      }
-      grid.push(row);
-    }
-    writeText(grid, cols, rows, Math.max(1, horizon - 2), Math.floor(cols * 0.5) - 14, " [ HORIZON: 2026 → 2050 ] ");
-    writeText(grid, cols, rows, Math.max(1, horizon - 5), Math.floor(cols * 0.18), " EDUCATION ");
-    writeText(grid, cols, rows, Math.max(1, horizon - 5), Math.floor(cols * 0.72), " TECHNOLOGY ");
-    return { grid, spread: Math.min(1, p + 0.25) };
-  }
-
-  function renderFrame(p, tSec) {
-    aimY += (aimTargetY - aimY) * 0.08;
-    const { cols, rows } = gridSize();
-    const out = mode === "wave"
-      ? renderWave(p, tSec, cols, rows)
-      : mode === "lattice"
-        ? renderLattice(p, tSec, cols, rows)
-        : renderBeam(p, tSec, cols, rows);
 
     for (let c = 0; c < cols; c++) {
-      if (out.grid[0][c] === " ") out.grid[0][c] = c % 8 === 0 ? "+" : "─";
+      if (grid[0][c] === " ") grid[0][c] = c % 8 === 0 ? "+" : "─";
     }
-    pre.textContent = out.grid.map((r) => r.join("")).join("\n");
+    pre.textContent = grid.map((r) => r.join("")).join("\n");
 
     const frame = Math.round(p * 120);
-    const angle = Math.round(4 + out.spread * 84);
-    const phase = mode === "wave"
-      ? "INTERFERENCE · POLICY × MEDIA × TEACHERS"
-      : mode === "lattice"
-        ? "HORIZON LATTICE · 2026 → 2050"
-        : p < 0.18
-          ? "01 / CHARGE · ORIGIN"
-          : p < 0.42
-            ? "02 / IGNITION · PROJECTED BEAM"
-            : p < 0.80
-              ? "03 / DIVERGENCE · FUTURES CONE"
-              : "04 / HORIZON · ENTER SITE";
+    const angle = Math.round(4 + spread * 84);
+    const phase = p < 0.18
+      ? "01 / CHARGE · ORIGIN"
+      : p < 0.42
+        ? "02 / IGNITION · PROJECTED BEAM"
+        : p < 0.80
+          ? "03 / DIVERGENCE · FUTURES CONE"
+          : "04 / HORIZON · ENTER SITE";
     const year = 2026 + Math.round(p * 24);
 
     if (hudPhase) hudPhase.textContent = phase;
     if (hudFrame) hudFrame.textContent = `FRM ${String(frame).padStart(3, "0")}/120`;
-    if (hudCone) hudCone.textContent = mode === "beam" ? `CONE ${angle}°` : mode.toUpperCase();
+    if (hudCone) hudCone.textContent = `CONE ${angle}°`;
     if (hudFill) hudFill.style.width = `${Math.round(p * 100)}%`;
     if (hudHorizon) hudHorizon.textContent = `2026 → ${year}`;
-
-    const bucket = p > 0.21 && p < 0.23 ? 1 : (p > 0.74 && p < 0.76 ? 2 : 0);
-    if (bucket !== 0 && bucket !== lastFlashBucket && sticky && !reduced && mode === "beam") {
-      sticky.classList.add("epaper-flash");
-      setTimeout(() => sticky.classList.remove("epaper-flash"), 95);
-    }
-    lastFlashBucket = bucket;
-
     if (manifesto) manifesto.classList.toggle("visible", p >= 0.78);
   }
 
@@ -314,7 +223,7 @@
       window.scrollTo({ top: startTop, behavior: "instant" });
       btnAuto.textContent = "STOP ■";
       const t0 = performance.now();
-      const dur = 4600;
+      const dur = 5000;
       const step = (now) => {
         const k = Math.min(1, (now - t0) / dur);
         const eased = k < 0.2 ? k * 0.9 : 0.18 + Math.pow((k - 0.2) / 0.8, 1.15) * 0.82;
